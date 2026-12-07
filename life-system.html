@@ -124,12 +124,12 @@
     <span id="status"></span>
   </div>
 
-  <footer>الملف ده على جهازك — محدش تاني بيشوفه، ومفيش حاجة بتتبعت منه لأي مكان.</footer>
+  <footer>بياناتك محفوظة على جهازك إنت — محدش بيشوفها غيرك، ومفيش حاجة بتتبعت منه لأي مكان.</footer>
 </main>
 
 <script>
 (function () {
-  var KEY = 'mohamed-life-system.v1';
+  var KEY = 'life-system.v1';
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[Number(d)]; }); }
 
@@ -151,7 +151,7 @@
 
   function load() {
     try {
-      var raw = localStorage.getItem(KEY);
+      var raw = localStorage.getItem(KEY) || legacyRaw();
       if (!raw) return { v: 1, items: {} };
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object' || !parsed.items) return { v: 1, items: {} };
@@ -159,6 +159,16 @@
     } catch (e) {
       return { v: 1, items: {} };
     }
+  }
+
+  function legacyRaw() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k !== KEY && /life-system\.v1$/.test(k)) return localStorage.getItem(k);
+      }
+    } catch (e) {}
+    return null;
   }
 
   function items(id) {
