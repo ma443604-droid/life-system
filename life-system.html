@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نظام حياتي</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#faf8f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نظام حياتي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADmElEQVR42u3dQW7aUBSG0fLkleAtdVJ1fVUn3ZJZRQaICR2lihAqMrLhvfufM+kkqoq5n69dnORwOX9cv0Go5hAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABjEVOnFzPPRO/oiy3Iq8ToOI39PsIEXRFwAhl4MkQEYfCFEBmDwhRAZgMEXQmQABl8Ir9QMP8nvc3NQSH6/334JZPB55yVRM/wkb4Nm+EmOoBl+kiNohp/kCDwOTbRWuW5sgW4CMPz0OC/N8JMcgXsA3AM4+5O6BWwAbABnf1K3gA2ADeDsT+oWsAGwAZz9Sd0CNgA2AAjA5Q+Bl0E2ADYACAAE4PqfrPsAGwAbAAQAAgABQIzhfkvkmh+keu9/C6r8dsN3qPi/fK3q8N9+/bKcDP8Gx7/aMZxGG/5HZ6FlOf37GkO/33tRZRu0am+My5w+t7EAvEEI4HUD77EMJ5nSAdze4ELpm+A11/rO/pTdAI/O9oaf0gH8b8ANPxH3AAbd+xB/E/x58G//hIgADL+z/xamkQ74M482fH0sAsM/9AZYe+C/fv08H22KDY5/tWM4jfgmOHvhHgAEAAIAAYAAQAAgABAAPNLFB2EeUxhDxQ8RJ4PP2vfLs0CGXwgCcABFIAAQgLO/LSAAEAAIAAQAArjDtyTW4ecCgQBsAWd/AYjA8A9p6uFA+nDM4EcGYBvgJhgEAAIAAYAAQAAgABAA7GW4X5Cx5lPjvT9g+/nje9Sw/Pr9p9xrOlzOH9et/rK9B+6ZRyb2+DelDX6PIWz1+MwwATzzQ5n2+EFO6cPfSwRbBeAewPBHHwsBEE0Azv7Rx0QA2AAgABAACIA7Kn4K6pgIABsAWyD3WHgW6AmeBfIs0FsCWPvCPQ1a96wfGwBsGYB7ANwEgwBAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgABAACAAyAhgq+/Uh1fNmQ2ADQACAAG4DyDn+t8GwAZwCBCAyyACL39sAGyAkWrF2d8GgFECsAXofY5sAGwAW4DEs78NgA1QoWKc/bvfACKgx3lpFV8Uht89APQYgC1AT/PREl4khr+7SyAR0MM8tMQXjeH/dLicP649HIR5PpoEg5+1AWwDwy8AERj+N+rmEsglkcEXgBAMvgCEYPAFIASDLwAxGHoBCMLACwD24XFoBAACAAGAAEAAIAAQAAgABAACAAGAAEAAIAAQAAgAhvIXQruGklGLamcAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADmElEQVR42u3dQW7aUBSG0fLkleAtdVJ1fVUn3ZJZRQaICR2lihAqMrLhvfufM+kkqoq5n69dnORwOX9cv0Go5hAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABjEVOnFzPPRO/oiy3Iq8ToOI39PsIEXRFwAhl4MkQEYfCFEBmDwhRAZgMEXQmQABl8Ir9QMP8nvc3NQSH6/334JZPB55yVRM/wkb4Nm+EmOoBl+kiNohp/kCDwOTbRWuW5sgW4CMPz0OC/N8JMcgXsA3AM4+5O6BWwAbABnf1K3gA2ADeDsT+oWsAGwAZz9Sd0CNgA2AAjA5Q+Bl0E2ADYACAAE4PqfrPsAGwAbAAQAAgABQIzhfkvkmh+keu9/C6r8dsN3qPi/fK3q8N9+/bKcDP8Gx7/aMZxGG/5HZ6FlOf37GkO/33tRZRu0am+My5w+t7EAvEEI4HUD77EMJ5nSAdze4ELpm+A11/rO/pTdAI/O9oaf0gH8b8ANPxH3AAbd+xB/E/x58G//hIgADL+z/xamkQ74M482fH0sAsM/9AZYe+C/fv08H22KDY5/tWM4jfgmOHvhHgAEAAIAAYAAQAAgABAAPNLFB2EeUxhDxQ8RJ4PP2vfLs0CGXwgCcABFIAAQgLO/LSAAEAAIAAQAArjDtyTW4ecCgQBsAWd/AYjA8A9p6uFA+nDM4EcGYBvgJhgEAAIAAYAAQAAgABAA7GW4X5Cx5lPjvT9g+/nje9Sw/Pr9p9xrOlzOH9et/rK9B+6ZRyb2+DelDX6PIWz1+MwwATzzQ5n2+EFO6cPfSwRbBeAewPBHHwsBEE0Azv7Rx0QA2AAgABAACIA7Kn4K6pgIABsAWyD3WHgW6AmeBfIs0FsCWPvCPQ1a96wfGwBsGYB7ANwEgwBAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgABAACAAyAhgq+/Uh1fNmQ2ADQACAAG4DyDn+t8GwAZwCBCAyyACL39sAGyAkWrF2d8GgFECsAXofY5sAGwAW4DEs78NgA1QoWKc/bvfACKgx3lpFV8Uht89APQYgC1AT/PREl4khr+7SyAR0MM8tMQXjeH/dLicP649HIR5PpoEg5+1AWwDwy8AERj+N+rmEsglkcEXgBAMvgCEYPAFIASDLwAxGHoBCMLACwD24XFoBAACAAGAAEAAIAAQAAgABAACAAGAAEAAIAAQAAgAhvIXQruGklGLamcAAAAASUVORK5CYII=" type="image/png">
 <style>
   :root {
     --ink: #251f21;
@@ -437,6 +444,13 @@
     reader.readAsText(file);
   });
 })();
+</script>
+<script>
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('service-worker.js').catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>
