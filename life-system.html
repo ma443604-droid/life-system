@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام حياتي</title>
+<style>
+  :root {
+    --ink: #251f21;
+    --ink-2: #585254;
+    --hair: #eae9ea;
+    --teal: #73a89a;
+    --sand: #f4efec;
+    --page: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); }
+  body {
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 24px;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 24px 64px; }
+  h1 { font-size: 28px; line-height: 1.25; font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: 21px; line-height: 1.3; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.01em; }
+  p { margin: 0 0 10px; }
+  .date { color: var(--ink-2); margin: 6px 0 14px; }
+  .intro { max-width: 62ch; margin-bottom: 8px; }
+  section { margin-top: 34px; }
+  .caption, .hint { color: var(--ink-2); font-size: 12px; line-height: 20px; }
+  .hint { margin: 0 0 10px; max-width: 62ch; }
+  .scores {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px; background: var(--hair); border: 1px solid var(--hair);
+    border-radius: 8px; overflow: hidden; margin-bottom: 10px;
+  }
+  .tile { display: flex; flex-direction: column; background: var(--page); padding: 14px 16px; min-height: 92px; }
+  .tile b { display: block; font-size: 26px; font-weight: 600; line-height: 1.25; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .tile.known b { color: var(--teal); }
+  .tile span { display: block; font-size: 12px; line-height: 20px; }
+  .tile small { display: block; font-size: 11px; line-height: 18px; color: var(--ink-2); }
+  .bar { display: block; height: 4px; margin: auto 0 0; border-radius: 2px; background: var(--hair); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 2px; background: var(--teal); }
+  .chart { display: none; border: 1px solid var(--hair); border-radius: 8px; padding: 6px 14px; }
+  .chart.on { display: block; }
+  .row-chart { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--hair); }
+  .row-chart:last-child { border-bottom: 0; }
+  .row-chart .track { height: 10px; background: var(--hair); border-radius: 3px; overflow: hidden; }
+  .row-chart .fill { height: 100%; background: var(--teal); border-radius: 3px; }
+  .row-chart .num { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  ul.list { list-style: none; margin: 0 0 10px; padding: 0; }
+  ul.list li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+  ul.list li:last-child { border-bottom: 0; }
+  .check { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid var(--hair); border-radius: 50%; background: none; cursor: pointer; padding: 0; }
+  .check[aria-checked="true"] { border-color: var(--teal); background: var(--teal); }
+  .check[aria-checked="true"]::after { content: "✓"; color: #fff; font-size: 13px; line-height: 19px; display: block; }
+  .item { flex: 1 1 auto; min-width: 0; }
+  .item .t { display: block; }
+  .item .d { display: block; color: var(--ink-2); font-size: 12px; line-height: 20px; }
+  li.done .item .t { color: var(--ink-2); }
+  .del { flex: 0 0 auto; border: 0; background: none; color: var(--ink-2); font-size: 16px; line-height: 22px; cursor: pointer; padding: 0 4px; min-height: 22px; }
+  .del:hover { color: var(--ink); }
+  .empty { color: var(--ink-2); font-size: 12px; padding: 6px 0 10px; }
+  form.add { display: grid; gap: 6px; }
+  form.add .addrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  form.add input {
+    width: 100%; font: inherit; color: var(--ink); background: var(--page);
+    border: 1px solid var(--hair); border-radius: 4px; padding: 9px 12px; min-height: 44px;
+  }
+  form.add input:focus { outline: 2px solid var(--teal); outline-offset: -1px; }
+  form.add button {
+    font: inherit; font-weight: 600; color: #fff; background: var(--ink); border: 0;
+    border-radius: 4px; padding: 0 20px; min-height: 44px; cursor: pointer; white-space: nowrap;
+  }
+  form.add button:hover { background: #000; }
+  .note { margin-top: 34px; background: var(--sand); border-radius: 8px; padding: 14px 16px; font-size: 13px; }
+  .note b { display: block; margin-bottom: 4px; }
+  footer { margin-top: 26px; color: var(--ink-2); font-size: 12px; }
+  .backup { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px; }
+  .backup button, .backup label {
+    font: inherit; font-size: 13px; color: var(--ink); background: var(--page);
+    border: 1px solid var(--hair); border-radius: 4px; padding: 9px 14px; min-height: 40px; cursor: pointer;
+  }
+  .backup button:hover, .backup label:hover { border-color: var(--ink-2); }
+  .backup input[type=file] { display: none; }
+  #status { font-size: 12px; color: var(--ink-2); min-height: 18px; }
+  @media (min-width: 768px) {
+    .wrap { padding: 36px 36px 72px; }
+    h1 { font-size: 36px; }
+    .scores { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tile { padding: 18px 20px; }
+    .tile b { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>نظام حياتي</h1>
+    <p class="date" id="today"></p>
+    <p class="intro">كل حاجة في مكان واحد: الشغل، الصحة، الفلوس، التعلم، الروتين، الأهداف والمراجعة. علّم البند لما يخلص، وأضف اللي إنت عايزه في أي قسم.</p>
+  </header>
+
+  <section>
+    <h2>اللوحة</h2>
+    <div class="scores" id="scores"></div>
+    <p class="caption">السكور بيتحسب من البنود المعلّمة في قائمة أهداف الأسبوع وقائمة أهداف الشهر.</p>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <div id="sections"></div>
+
+  <section class="note">
+    <b>البيانات بتتحفظ فين</b>
+    كل بند بتضيفه أو بتعلّمه بيتحفظ في المتصفح اللي فاتح منه الملف، وبيفضل موجود بعد ما تقفل الصفحة وتفتحها تاني. لو مسحت بيانات المتصفح هيتشال معاها، فخُد نسخة احتياطية من تحت كل فترة.
+  </section>
+
+  <div class="backup">
+    <button type="button" id="export">نزّل نسخة احتياطية</button>
+    <label for="import">استورد نسخة</label>
+    <input type="file" id="import" accept=".json,application/json">
+    <span id="status"></span>
+  </div>
+
+  <footer>الملف ده على جهازك — محدش تاني بيشوفه، ومفيش حاجة بتتبعت منه لأي مكان.</footer>
+</main>
+
+<script>
+(function () {
+  var KEY = 'mohamed-life-system.v1';
+  var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[Number(d)]; }); }
+
+  var SECTIONS = [
+    { id: 'work', name: 'الشغل والوظايف', hint: 'تقديمات، متابعات، ومهام الشغل. اكتب المهمة في السطر الأول والتفاصيل في السطر التاني.' },
+    { id: 'health', name: 'الصحة', hint: 'نوم، أكل، تمرين، وزن، دوا. سجّل الأرقام اللي إنت عايزها إنت — مفيش أرقام جاهزة هنا.' },
+    { id: 'money', name: 'الفلوس', hint: 'دخل، مصاريف، التزامات، مستحقات. سجّل اللي يهمك، والتفاصيل في السطر التاني.' },
+    { id: 'learning', name: 'التعلم', hint: 'كورس، درس، كتاب، فيديو. علّم البند لما تخلصه.' },
+    { id: 'routine', name: 'الروتين اليومي', hint: 'البنود اللي بتعملها كل يوم. علّم اللي خلص النهاردة، وفكّ العلامة بكرة الصبح.' },
+    { id: 'week', name: 'أهداف الأسبوع', hint: 'من خمسة لسبعة بنود بس. القايمة دي هي اللي بتطلع سكور الأسبوع فوق.' },
+    { id: 'month', name: 'أهداف الشهر', hint: 'بنود الشهر الكبيرة. القايمة دي هي اللي بتطلع سكور الشهر فوق.' },
+    { id: 'review', name: 'المراجعة', hint: 'كل يوم أو آخر الأسبوع: إيه اللي نفع، إيه اللي وقف، وقرار لبكرة.' },
+    { id: 'notes', name: 'دفتر مفتوح', hint: 'أي حاجة مش لاقية قسم. أفكار، ملاحظات، حاجات عايز تعملها بعدين.' }
+  ];
+
+  var data = load();
+  var statusEl = document.getElementById('status');
+  var statusTimer = null;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return { v: 1, items: {} };
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || !parsed.items) return { v: 1, items: {} };
+      return parsed;
+    } catch (e) {
+      return { v: 1, items: {} };
+    }
+  }
+
+  function items(id) {
+    if (!Array.isArray(data.items[id])) data.items[id] = [];
+    return data.items[id];
+  }
+
+  function save(message) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      setStatus(message || 'اتحفظ');
+    } catch (e) {
+      setStatus('المتصفح رافض يحفظ — جرّب تفتح الملف من كروم أو إيدج.');
+    }
+  }
+
+  function setStatus(text) {
+    statusEl.textContent = text;
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () { statusEl.textContent = ''; }, 4000);
+  }
+
+  function newId() {
+    return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function scoreOf(id) {
+    var list = items(id);
+    if (!list.length) return null;
+    var done = list.filter(function (x) { return x.done; }).length;
+    return Math.round((done / list.length) * 100);
+  }
+
+  function renderScores() {
+    var all = [];
+    SECTIONS.forEach(function (s) { all = all.concat(items(s.id)); });
+    var done = all.filter(function (x) { return x.done; }).length;
+    var open = all.length - done;
+    var week = scoreOf('week');
+    var month = scoreOf('month');
+    var tiles = [
+      { label: 'سكور الأسبوع', value: week === null ? '—' : ar(week) + '٪', share: week, hint: week === null ? 'لسه مفيش بنود' : 'من أهداف الأسبوع' },
+      { label: 'سكور الشهر', value: month === null ? '—' : ar(month) + '٪', share: month, hint: month === null ? 'لسه مفيش بنود' : 'من أهداف الشهر' },
+      { label: 'بنود لسه مفتوحة', value: ar(open), share: null, hint: 'في كل الأقسام' },
+      { label: 'بنود خلصت', value: ar(done), share: null, hint: 'من أول ما بدأت' }
+    ];
+    var box = document.getElementById('scores');
+    box.textContent = '';
+    tiles.forEach(function (tile) {
+      var el = document.createElement('div');
+      el.className = 'tile' + (tile.share === null ? '' : ' known');
+      var b = document.createElement('b');
+      b.textContent = tile.value;
+      var s = document.createElement('span');
+      s.textContent = tile.label;
+      el.appendChild(b);
+      el.appendChild(s);
+      if (tile.share !== null) {
+        var bar = document.createElement('span');
+        bar.className = 'bar';
+        var fill = document.createElement('i');
+        fill.style.width = tile.share + '%';
+        bar.appendChild(fill);
+        el.appendChild(bar);
+      }
+      var small = document.createElement('small');
+      small.textContent = tile.hint;
+      el.appendChild(small);
+      box.appendChild(el);
+    });
+  }
+
+  function renderChart() {
+    var box = document.getElementById('chart');
+    var counts = SECTIONS.map(function (s) { return { name: s.name, n: items(s.id).length, done: items(s.id).filter(function (x) { return x.done; }).length }; });
+    var total = counts.reduce(function (a, b) { return a + b.n; }, 0);
+    box.textContent = '';
+    if (!total) { box.className = 'chart'; return; }
+    box.className = 'chart on';
+    var max = Math.max.apply(null, counts.map(function (c) { return c.n; })) || 1;
+    counts.forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'row-chart';
+      var track = document.createElement('div');
+      track.className = 'track';
+      var fill = document.createElement('div');
+      fill.className = 'fill';
+      fill.style.width = Math.round((c.n / max) * 100) + '%';
+      track.appendChild(fill);
+      var num = document.createElement('div');
+      num.className = 'num';
+      num.textContent = c.n ? ar(c.n) + ' بنود، ' + ar(c.done) + ' خلص' : 'فاضي';
+      row.appendChild(track);
+      row.appendChild(num);
+      box.appendChild(row);
+    });
+  }
+
+  function renderList(section) {
+    var host = document.querySelector('[data-list="' + section.id + '"]');
+    if (!host) return;
+    var list = items(section.id);
+    host.textContent = '';
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'لسه فاضي — اكتب أول بند تحت.';
+      host.appendChild(empty);
+      return;
+    }
+    var ul = document.createElement('ul');
+    ul.className = 'list';
+    list.forEach(function (item) {
+      var li = document.createElement('li');
+      if (item.done) li.className = 'done';
+
+      var check = document.createElement('button');
+      check.type = 'button';
+      check.className = 'check';
+      check.setAttribute('role', 'checkbox');
+      check.setAttribute('aria-checked', item.done ? 'true' : 'false');
+      check.setAttribute('aria-label', item.title);
+      check.addEventListener('click', function () {
+        item.done = !item.done;
+        save();
+        renderList(section);
+        renderScores();
+        renderChart();
+      });
+
+      var body = document.createElement('div');
+      body.className = 'item';
+      var t = document.createElement('span');
+      t.className = 't';
+      t.textContent = item.title;
+      body.appendChild(t);
+      if (item.detail) {
+        var d = document.createElement('span');
+        d.className = 'd';
+        d.textContent = item.detail;
+        body.appendChild(d);
+      }
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del';
+      del.textContent = '×';
+      del.setAttribute('aria-label', 'حذف ' + item.title);
+      del.addEventListener('click', function () {
+        if (!window.confirm('تحذف البند ده؟')) return;
+        var idx = items(section.id).indexOf(item);
+        if (idx > -1) items(section.id).splice(idx, 1);
+        save('اتشال');
+        renderList(section);
+        renderScores();
+        renderChart();
+      });
+
+      li.appendChild(check);
+      li.appendChild(body);
+      li.appendChild(del);
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+  }
+
+  function buildSections() {
+    var root = document.getElementById('sections');
+    SECTIONS.forEach(function (section) {
+      var sec = document.createElement('section');
+      var h = document.createElement('h2');
+      h.textContent = section.name;
+      var hint = document.createElement('p');
+      hint.className = 'hint';
+      hint.textContent = section.hint;
+      var list = document.createElement('div');
+      list.setAttribute('data-list', section.id);
+
+      var form = document.createElement('form');
+      form.className = 'add';
+      var row = document.createElement('div');
+      row.className = 'addrow';
+      var title = document.createElement('input');
+      title.type = 'text';
+      title.placeholder = 'بند جديد';
+      title.setAttribute('aria-label', 'بند جديد في ' + section.name);
+      var detail = document.createElement('input');
+      detail.type = 'text';
+      detail.placeholder = 'تفاصيل (اختياري)';
+      detail.setAttribute('aria-label', 'تفاصيل البند');
+      row.appendChild(title);
+      var add = document.createElement('button');
+      add.type = 'submit';
+      add.textContent = 'أضف';
+      row.appendChild(add);
+      form.appendChild(row);
+      form.appendChild(detail);
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var value = title.value.trim();
+        var extra = detail.value.trim();
+        if (!value && !extra) { title.focus(); return; }
+        items(section.id).push({ id: newId(), title: value || extra, detail: value ? extra : '', done: false, at: new Date().toISOString() });
+        title.value = '';
+        detail.value = '';
+        save();
+        renderList(section);
+        renderScores();
+        renderChart();
+        title.focus();
+      });
+
+      sec.appendChild(h);
+      sec.appendChild(hint);
+      sec.appendChild(list);
+      sec.appendChild(form);
+      root.appendChild(sec);
+    });
+  }
+
+  function renderAll() {
+    SECTIONS.forEach(renderList);
+    renderScores();
+    renderChart();
+  }
+
+  document.getElementById('today').textContent = (function () {
+    try {
+      return new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { return ''; }
+  })();
+
+  buildSections();
+  renderAll();
+
+  document.getElementById('export').addEventListener('click', function () {
+    try {
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'life-system-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setStatus('نزلت النسخة');
+    } catch (e) {
+      setStatus('المتصفح رفض ينزّل الملف.');
+    }
+  });
+
+  document.getElementById('import').addEventListener('change', function (event) {
+    var file = event.target.files && event.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        if (!parsed || typeof parsed !== 'object' || !parsed.items) throw new Error('bad');
+        data = parsed;
+        save('اتحمّلت النسخة');
+        renderAll();
+      } catch (e) {
+        setStatus('الملف ده مش نسخة احتياطية صالحة.');
+      }
+    };
+    reader.readAsText(file);
+  });
+})();
+</script>
+</body>
+</html>
